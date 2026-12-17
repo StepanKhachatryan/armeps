@@ -3,11 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data: blob:">
-<title>DOCX Դիտիչ</title>
+<title>Geopaper</title>
+<link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwZjc2NmUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTQwYWYiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGNsaXBQYXRoIGlkPSJzaGVldCI+PHBhdGggZD0iTTY0IDI4aDk2bDQ0IDQ0djE0OGE4IDggMCAwIDEtOCA4SDY0YTggOCAwIDAgMS04LThWMzZhOCA4IDAgMCAxIDgtOHoiLz48L2NsaXBQYXRoPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjU2IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik02NCAyOGg5Nmw0NCA0NHYxNDhhOCA4IDAgMCAxLTggOEg2NGE4IDggMCAwIDEtOC04VjM2YTggOCAwIDAgMSA4LTh6IiBmaWxsPSIjZmZmIi8+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI3NoZWV0KSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik00MCAxOTZjMzAtMjIgNjAtNCA5MC0yMHM1OC0zMCA5MC0xNCIgc3Ryb2tlPSIjNWVlYWQ0IiBzdHJva2Utd2lkdGg9IjkiLz4KICAgIDxwYXRoIGQ9Ik00MCAyMjJjMzQtMTggNjQgMCA5Ni0xNHM1Ni0yMiA4Ni0xMCIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjkiLz4KICAgIDxwYXRoIGQ9Ik00MCAxNzBjMjYtMjAgNTAtMTAgNzQtMjIiIHN0cm9rZT0iIzk5ZjZlNCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xNjAgMjh2MzZhOCA4IDAgMCAwIDggOGgzNnoiIGZpbGw9IiNjYmQ1ZTEiLz4KICA8cGF0aCBkPSJNMTI4IDY0Yy0yNCAwLTQyIDE4LTQyIDQxIDAgMzAgNDIgNzEgNDIgNzFzNDItNDEgNDItNzFjMC0yMy0xOC00MS00Mi00MXoiIGZpbGw9IiMwZjc2NmUiLz4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMDUiIHI9IjE2IiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPg==">
 <style>
   html,body{margin:0;height:100%;font-family:Segoe UI,Arial,sans-serif;background:#e9ebee}
-  #bar{position:sticky;top:0;z-index:10;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#2b579a;color:#fff}
-  #bar button,#bar label{background:#fff;color:#2b579a;border:0;border-radius:4px;padding:6px 12px;cursor:pointer;font-size:14px}
+  #bar{position:sticky;top:0;z-index:10;display:flex;gap:8px;align-items:center;padding:8px 12px;background:#1e40af;color:#fff}
+  #bar button,#bar label{background:#fff;color:#1e40af;border:0;border-radius:4px;padding:6px 12px;cursor:pointer;font-size:14px}
+  #brand{display:flex;align-items:center;gap:6px;font-weight:600;font-size:16px;margin-right:8px}#brand img{width:26px;height:26px}
   #name{margin-left:8px;font-size:14px;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
   #zoomv{min-width:48px;text-align:center}
   #drop{display:flex;align-items:center;justify-content:center;height:calc(100% - 50px);color:#555;font-size:18px;text-align:center}
@@ -23,12 +25,13 @@
 </head>
 <body>
 <div id="bar">
+  <span id="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwZjc2NmUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTQwYWYiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGNsaXBQYXRoIGlkPSJzaGVldCI+PHBhdGggZD0iTTY0IDI4aDk2bDQ0IDQ0djE0OGE4IDggMCAwIDEtOCA4SDY0YTggOCAwIDAgMS04LThWMzZhOCA4IDAgMCAxIDgtOHoiLz48L2NsaXBQYXRoPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjU2IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik02NCAyOGg5Nmw0NCA0NHYxNDhhOCA4IDAgMCAxLTggOEg2NGE4IDggMCAwIDEtOC04VjM2YTggOCAwIDAgMSA4LTh6IiBmaWxsPSIjZmZmIi8+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI3NoZWV0KSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik00MCAxOTZjMzAtMjIgNjAtNCA5MC0yMHM1OC0zMCA5MC0xNCIgc3Ryb2tlPSIjNWVlYWQ0IiBzdHJva2Utd2lkdGg9IjkiLz4KICAgIDxwYXRoIGQ9Ik00MCAyMjJjMzQtMTggNjQgMCA5Ni0xNHM1Ni0yMiA4Ni0xMCIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjkiLz4KICAgIDxwYXRoIGQ9Ik00MCAxNzBjMjYtMjAgNTAtMTAgNzQtMjIiIHN0cm9rZT0iIzk5ZjZlNCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xNjAgMjh2MzZhOCA4IDAgMCAwIDggOGgzNnoiIGZpbGw9IiNjYmQ1ZTEiLz4KICA8cGF0aCBkPSJNMTI4IDY0Yy0yNCAwLTQyIDE4LTQyIDQxIDAgMzAgNDIgNzEgNDIgNzFzNDItNDEgNDItNzFjMC0yMy0xOC00MS00Mi00MXoiIGZpbGw9IiMwZjc2NmUiLz4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMDUiIHI9IjE2IiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPg==" alt="">Geopaper</span>
   <label>📂 Բացել<input id="file" type="file" accept=".docx" hidden></label>
   <button id="zout">−</button><span id="zoomv">100%</span><button id="zin">+</button><button id="fit" title="Լայնությամբ">↔ Ըստ լայնության</button><button id="z100">100%</button>
   <button id="print">🖨 Տպել</button>
   <span id="name"></span>
 </div>
-<div id="drop">Քաշեք .docx ֆայլը այստեղ կամ սեղմեք «Բացել»</div>
+<div id="drop"><div><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMjU2Ij4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMwZjc2NmUiLz48c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiMxZTQwYWYiLz48L2xpbmVhckdyYWRpZW50PgogICAgPGNsaXBQYXRoIGlkPSJzaGVldCI+PHBhdGggZD0iTTY0IDI4aDk2bDQ0IDQ0djE0OGE4IDggMCAwIDEtOCA4SDY0YTggOCAwIDAgMS04LThWMzZhOCA4IDAgMCAxIDgtOHoiLz48L2NsaXBQYXRoPgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iMjU2IiBoZWlnaHQ9IjI1NiIgcng9IjU2IiBmaWxsPSJ1cmwoI2JnKSIvPgogIDxwYXRoIGQ9Ik02NCAyOGg5Nmw0NCA0NHYxNDhhOCA4IDAgMCAxLTggOEg2NGE4IDggMCAwIDEtOC04VjM2YTggOCAwIDAgMSA4LTh6IiBmaWxsPSIjZmZmIi8+CiAgPGcgY2xpcC1wYXRoPSJ1cmwoI3NoZWV0KSIgZmlsbD0ibm9uZSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj4KICAgIDxwYXRoIGQ9Ik00MCAxOTZjMzAtMjIgNjAtNCA5MC0yMHM1OC0zMCA5MC0xNCIgc3Ryb2tlPSIjNWVlYWQ0IiBzdHJva2Utd2lkdGg9IjkiLz4KICAgIDxwYXRoIGQ9Ik00MCAyMjJjMzQtMTggNjQgMCA5Ni0xNHM1Ni0yMiA4Ni0xMCIgc3Ryb2tlPSIjOTNjNWZkIiBzdHJva2Utd2lkdGg9IjkiLz4KICAgIDxwYXRoIGQ9Ik00MCAxNzBjMjYtMjAgNTAtMTAgNzQtMjIiIHN0cm9rZT0iIzk5ZjZlNCIgc3Ryb2tlLXdpZHRoPSI3Ii8+CiAgPC9nPgogIDxwYXRoIGQ9Ik0xNjAgMjh2MzZhOCA4IDAgMCAwIDggOGgzNnoiIGZpbGw9IiNjYmQ1ZTEiLz4KICA8cGF0aCBkPSJNMTI4IDY0Yy0yNCAwLTQyIDE4LTQyIDQxIDAgMzAgNDIgNzEgNDIgNzFzNDItNDEgNDItNzFjMC0yMy0xOC00MS00Mi00MXoiIGZpbGw9IiMwZjc2NmUiLz4KICA8Y2lyY2xlIGN4PSIxMjgiIGN5PSIxMDUiIHI9IjE2IiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPg==" width="96" height="96" alt=""><div style="font-size:26px;font-weight:600;color:#1f3a5f;margin:8px 0 12px">Geopaper</div>Քաշեք .docx ֆայլը այստեղ կամ սեղմեք «Բացել»</div></div>
 <div id="doc"></div>
 <script>/*!
 
@@ -61,7 +64,7 @@ https://github.com/nodeca/pako/blob/main/LICENSE
   function open(f){
     if(!f)return;
     if(!/\.docx$/i.test(f.name)){alert('Միայն .docx ֆայլեր');return;}
-    document.getElementById('name').textContent=f.name;document.title=f.name+' — DOCX Դիտիչ';
+    document.getElementById('name').textContent=f.name;document.title=f.name+' — Geopaper';
     docEl.innerHTML='';drop.style.display='none';
     docx.renderAsync(f,docEl,null,{inWrapper:true,ignoreWidth:false,ignoreHeight:false,ignoreFonts:false,breakPages:true,
       renderHeaders:true,renderFooters:true,renderFootnotes:true,renderEndnotes:true,renderComments:false,useBase64URL:true,experimental:true})

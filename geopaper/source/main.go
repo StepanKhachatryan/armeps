@@ -19,14 +19,9 @@ type startup struct {
 
 func main() {
 	w := webview2.NewWithOptions(webview2.WebViewOptions{
-		Debug:     false,
-		AutoFocus: true,
-		WindowOptions: webview2.WindowOptions{
-			Title:  "DOCX Դիտիչ",
-			Width:  1100,
-			Height: 800,
-			Center: true,
-		},
+		Debug:         false,
+		AutoFocus:     true,
+		WindowOptions: webview2.WindowOptions{IconId: 1, Title: "Geopaper", Width: 1100, Height: 800, Center: true},
 	})
 	if w == nil {
 		os.Exit(1)
