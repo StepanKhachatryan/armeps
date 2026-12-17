@@ -15,13 +15,16 @@
   
   /* Read-only: disable editing and selection is allowed for copying */
   #doc *{caret-color:transparent}
+  #doc{width:max-content;min-width:100%}
+  #doc .docx-wrapper{align-items:safe center!important;min-width:max-content}
+  @page{margin:0}
   @media print{#bar,#drop{display:none}#doc{zoom:1!important}.docx-wrapper{background:none!important;padding:0!important}.docx-wrapper>section.docx{box-shadow:none!important;margin:0!important}}
 </style>
 </head>
 <body>
 <div id="bar">
   <label>📂 Բացել<input id="file" type="file" accept=".docx" hidden></label>
-  <button id="zout">−</button><span id="zoomv">100%</span><button id="zin">+</button>
+  <button id="zout">−</button><span id="zoomv">100%</span><button id="zin">+</button><button id="fit" title="Լայնությամբ">↔ Ըստ լայնության</button><button id="z100">100%</button>
   <button id="print">🖨 Տպել</button>
   <span id="name"></span>
 </div>
@@ -53,6 +56,8 @@ https://github.com/nodeca/pako/blob/main/LICENSE
 (function(){
   var docEl=document.getElementById('doc'),drop=document.getElementById('drop'),zoom=1;
   function setZoom(z){zoom=Math.min(3,Math.max(0.3,z));docEl.style.zoom=zoom;document.getElementById('zoomv').textContent=Math.round(zoom*100)+'%';}
+  function pageW(){var m=0;docEl.querySelectorAll('section.docx').forEach(function(s){m=Math.max(m,s.offsetWidth);});return m;}
+  function fit(){var w=pageW();if(w)setZoom((document.documentElement.clientWidth-60)/w);}
   function open(f){
     if(!f)return;
     if(!/\.docx$/i.test(f.name)){alert('Միայն .docx ֆայլեր');return;}
@@ -60,11 +65,14 @@ https://github.com/nodeca/pako/blob/main/LICENSE
     docEl.innerHTML='';drop.style.display='none';
     docx.renderAsync(f,docEl,null,{inWrapper:true,ignoreWidth:false,ignoreHeight:false,ignoreFonts:false,breakPages:true,
       renderHeaders:true,renderFooters:true,renderFootnotes:true,renderEndnotes:true,renderComments:false,useBase64URL:true,experimental:true})
+     .then(function(){var w=pageW();if(w&&w*zoom>document.documentElement.clientWidth-40)fit();})
      .catch(function(e){drop.style.display='flex';drop.textContent='Չհաջողվեց բացել ֆայլը: '+e.message;});
   }
   document.getElementById('file').onchange=function(e){open(e.target.files[0]);};
   document.getElementById('zin').onclick=function(){setZoom(zoom+0.1);};
   document.getElementById('zout').onclick=function(){setZoom(zoom-0.1);};
+  document.getElementById('fit').onclick=fit;
+  document.getElementById('z100').onclick=function(){setZoom(1);};
   document.getElementById('print').onclick=function(){window.print();};
   ['dragover','dragenter'].forEach(function(t){document.addEventListener(t,function(e){e.preventDefault();drop.classList.add('over');});});
   document.addEventListener('dragleave',function(){drop.classList.remove('over');});
